@@ -1,6 +1,6 @@
 # VirlySentry - Source Code Security Checker
 
-<img width="3692" height="2160" alt="example" src="https://github.com/user-attachments/assets/2d532fc3-32a1-4f5e-88ed-d6c851e36a21" />
+<img width="1917" height="882" alt="Screenshot 2026-12-22 184548 (2)" src="https://github.com/user-attachments/assets/c896c892-68be-4833-8168-dd5131dbbad5" />
 
 VirlySentry is a static source code security scanner designed to run before a
 website/application is listed for production or as a gate in a CI/CD
@@ -18,7 +18,6 @@ For every finding, VirlySentry reports:
 - **Fixed code example** - a safe replacement snippet
 - **OWASP / CWE mapping**
 
-<img width="1917" height="882" alt="Screenshot 2026-12-22 184548 (2)" src="https://github.com/user-attachments/assets/c896c892-68be-4833-8168-dd5131dbbad5" />
 <img width="1917" height="876" alt="Screenshot 2026-12-22 184901" src="https://github.com/user-attachments/assets/6a46dde3-f078-44cd-b93c-6b713d1e9a7d" />
 
 ## Installation
