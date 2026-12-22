@@ -3,7 +3,7 @@ import sys
 
 from virlysentry import __version__
 from virlysentry.config.loader import ConfigError, load_rule_database
-from virlysentry.core.models import Severity
+from virlysentry.core.models import Confidence, Severity
 from virlysentry.core.scanner import Scanner
 from virlysentry.reporters.console_reporter import render_console_report
 from virlysentry.reporters.html_reporter import render_html_report
@@ -41,6 +41,8 @@ def _build_parser() -> argparse.ArgumentParser:
     scan_parser.add_argument("--output", "-o", default=None, help="Write the report to a file instead of stdout")
     scan_parser.add_argument("--severity", choices=[s.name for s in Severity], default=None,
                               help="Minimum severity to report (overrides the config default)")
+    scan_parser.add_argument("--min-confidence", choices=[c.name for c in Confidence], default="MEDIUM",
+                              help="Hide findings below this confidence. LOW also shows noisy heuristic rules")
     scan_parser.add_argument("--fail-on", choices=[s.name for s in Severity], default="HIGH",
                               help="Exit with a non-zero status if any finding reaches this severity or higher "
                                    "(useful for CI/CD gating). Default: HIGH")
@@ -85,10 +87,14 @@ def _cmd_scan(args) -> int:
             include_globs=args.include,
             exclude_globs=args.exclude,
             min_severity=min_severity,
+            min_confidence=Confidence[args.min_confidence],
         )
     except FileNotFoundError:
         logger.error(f"Path not found: {args.path}")
         return 2
+
+    if result.hidden_low_confidence and not args.quiet:
+        logger.info(f"{result.hidden_low_confidence} low-confidence findings hidden (--min-confidence LOW to show)")
 
     if args.format == "console":
         report_text = render_console_report(result, args.path)

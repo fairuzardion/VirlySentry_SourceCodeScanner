@@ -1,32 +1,14 @@
 import ast
-import os
+import re
 from typing import Dict, List, Tuple
 
 from virlysentry.core.models import DeadCodeFinding
-
-DUNDER_NAMES = {
-    "__init__", "__new__", "__str__", "__repr__", "__eq__", "__hash__",
-    "__len__", "__call__", "__enter__", "__exit__", "__iter__", "__next__",
-    "__getitem__", "__setitem__", "__contains__", "__del__",
-}
-FRAMEWORK_DECORATOR_HINTS = {
-    "app.route", "router.get", "router.post", "app.get", "app.post",
-    "pytest.fixture", "property", "staticmethod", "classmethod",
-    "app.errorhandler", "click.command", "app.before_request", "app.after_request",
-}
-
 
 class _DefinitionCollector(ast.NodeVisitor):
     def __init__(self, file_path: str):
         self.file_path = file_path
         self.definitions: List[Tuple[str, str, int, bool]] = []
-        self._class_stack: List[str] = []
-
-    def _decorator_names(self, node) -> List[str]:
-        names = []
-        for dec in getattr(node, "decorator_list", []):
-            names.append(ast.unparse(dec) if hasattr(ast, "unparse") else "")
-        return names
+        self._class_stack: List[bool] = []  # True when the class has a base
 
     def visit_FunctionDef(self, node: ast.FunctionDef):
         self._register_function(node)
@@ -38,19 +20,16 @@ class _DefinitionCollector(ast.NodeVisitor):
 
     def _register_function(self, node):
         in_class = bool(self._class_stack)
-        is_dunder = node.name in DUNDER_NAMES
-        is_private_entry = node.name.startswith("_") and not node.name.startswith("__")
-        decorators = self._decorator_names(node)
-        has_framework_decorator = any(
-            any(hint in dec for hint in FRAMEWORK_DECORATOR_HINTS) for dec in decorators
-        )
-        skip = is_dunder or has_framework_decorator or node.name == "main"
+        # Decorators register callables with frameworks; test_/visit_ names and
+        # methods of subclasses are invoked by convention, not by name.
+        skip = (node.name.startswith(("__", "test", "visit_")) or node.name == "main"
+                or bool(node.decorator_list) or (in_class and self._class_stack[-1]))
         if not skip:
             kind = "method" if in_class else "function"
-            self.definitions.append((node.name, kind, node.lineno, is_private_entry))
+            self.definitions.append((node.name, kind, node.lineno, node.name.startswith("_")))
 
     def visit_ClassDef(self, node: ast.ClassDef):
-        self._class_stack.append(node.name)
+        self._class_stack.append(bool(node.bases))
         self.generic_visit(node)
         self._class_stack.pop()
 
@@ -67,8 +46,13 @@ class _UsageCollector(ast.NodeVisitor):
         self.used_names.add(node.attr)
         self.generic_visit(node)
 
-    def visit_Call(self, node: ast.Call):
-        self.generic_visit(node)
+    def visit_ImportFrom(self, node: ast.ImportFrom):
+        self.used_names.update(a.name for a in node.names)
+
+    def visit_Constant(self, node: ast.Constant):
+        # getattr(obj, "name"), __all__ and dotted-path configuration strings.
+        if isinstance(node.value, str) and len(node.value) < 200:
+            self.used_names.update(re.split(r"[.:]", node.value))
 
 
 def analyze_python_dead_code(file_paths: List[str]) -> List[DeadCodeFinding]:

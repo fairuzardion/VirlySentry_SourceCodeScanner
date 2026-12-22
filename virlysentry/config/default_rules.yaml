@@ -240,6 +240,7 @@ rules:
       result = conn.execute(stmt, {"id": user_id})
 
   - id: SQLI-NOSQL-001
+    confidence: low
     name: "SQL Injection via NoSQL query operator injection"
     category: Injection
     owasp: "A03:2021-Injection"
@@ -319,6 +320,7 @@ rules:
       $collection->findOne($filter);
 
   - id: NOSQLI-GO-001
+    confidence: low
     name: "NoSQL Injection via unvalidated bson.M in MongoDB Go driver"
     category: Injection
     owasp: "A03:2021-Injection"
@@ -349,6 +351,7 @@ rules:
       User.where(name: params[:name])
 
   - id: NOSQLI-CSHARP-001
+    confidence: low
     name: "NoSQL Injection via unvalidated BsonDocument in MongoDB .NET driver"
     category: Injection
     owasp: "A03:2021-Injection"
@@ -740,6 +743,7 @@ rules:
       if (!in_array($filename, $allowed)) die('Invalid file');
 
   - id: ZIPSLIP-001
+    confidence: low
     name: "Zip Slip: archive extraction without path validation"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -756,6 +760,7 @@ rules:
       if (!resolved.startsWith(outputDir)) throw new IOException("Bad zip entry");
 
   - id: ZIPSLIP-GO-001
+    confidence: low
     name: "Zip Slip via archive/zip extraction without validation"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -776,6 +781,7 @@ rules:
       }
 
   - id: ZIPSLIP-CSHARP-001
+    confidence: low
     name: "Zip Slip via ZipArchive extraction without validation (C#)"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -1170,6 +1176,7 @@ rules:
       var data = JsonSerializer.Deserialize<MyDto>(json);
 
   - id: DESER-GO-001
+    confidence: low
     name: "Insecure Deserialization via gob.Decoder on untrusted data"
     category: "Insecure Deserialization"
     owasp: "A08:2021-Software and Data Integrity Failures"
@@ -1185,6 +1192,7 @@ rules:
       json.NewDecoder(r).Decode(&data)
 
   - id: DESER-JS-001
+    confidence: low
     name: "Insecure Deserialization via eval() on JSON-like input"
     category: "Insecure Deserialization"
     owasp: "A08:2021-Software and Data Integrity Failures"
@@ -1385,6 +1393,7 @@ rules:
       context.minimum_version = ssl.TLSVersion.TLSv1_2
 
   - id: CRYPTO-TLS-003
+    confidence: low
     name: "Weak cipher suites configured"
     category: "Cryptographic Failures"
     owasp: "A02:2021-Cryptographic Failures"
@@ -1401,6 +1410,7 @@ rules:
 
 # XXE
   - id: XXE-PY-001
+    confidence: low
     name: "XML External Entity (XXE) via unsafe XML parser"
     category: "XXE"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1463,6 +1473,7 @@ rules:
       var doc = new XmlDocument { XmlResolver = null };
 
   - id: XXE-GO-001
+    confidence: low
     name: "XXE via xml.Decoder without proper configuration"
     category: "XXE"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1543,6 +1554,7 @@ rules:
           response.headers["Access-Control-Allow-Credentials"] = "true"
 
   - id: MISCONF-COOKIE-001
+    confidence: low
     name: "Session cookie missing Secure/HttpOnly flags"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1588,6 +1600,7 @@ rules:
       Content-Security-Policy: script-src 'self' 'nonce-<random>'
 
   - id: MISCONF-CLICKJACK-001
+    confidence: low
     name: "Missing clickjacking protection (X-Frame-Options / frame-ancestors)"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1603,6 +1616,7 @@ rules:
       response.headers["X-Frame-Options"] = "DENY"
 
   - id: MISCONF-RATE-001
+    confidence: low
     name: "Missing rate limiting on API endpoints"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1619,6 +1633,7 @@ rules:
       def api_endpoint(): pass
 
   - id: MISCONF-API-001
+    confidence: low
     name: "Sensitive data exposed in API response"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1634,6 +1649,7 @@ rules:
       user_data = {k: v for k, v in user.items() if k not in ['password', 'secret']}
 
   - id: MISCONF-LOG-001
+    confidence: low
     name: "Sensitive data logged"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1649,6 +1665,7 @@ rules:
       logger.info(f"User logged in: {user} (IP: {redact_ip(ip)})")
 
   - id: MISCONF-ENV-001
+    confidence: low
     name: "Default or sample environment config left in production"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1727,6 +1744,7 @@ rules:
       // Use a safe method, not ScriptEngine for user input
 
   - id: EVAL-GO-001
+    confidence: low
     name: "Use of ast/parser with user input"
     category: "Injection"
     owasp: "A03:2021-Injection"
@@ -1775,6 +1793,7 @@ rules:
 
 # REDOS
   - id: REDOS-001
+    confidence: low
     name: "Potential Regular Expression Denial of Service (ReDoS) pattern"
     category: "Denial of Service"
     owasp: "A05:2021-Security Misconfiguration"
@@ -1838,6 +1857,7 @@ rules:
       "lodash": "^4.17.21"
 
   - id: VULN-DEP-002
+    confidence: low
     name: "Outdated package with known vulnerabilities"
     category: "Vulnerable and Outdated Components"
     owasp: "A06:2021-Vulnerable and Outdated Components"
@@ -1884,6 +1904,7 @@ rules:
       const token = jwt.sign(payload, process.env.JWT_SECRET, { algorithm: "HS256" });
 
   - id: JWT-003
+    confidence: low
     name: "JWT with insufficient expiration time"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -1899,6 +1920,7 @@ rules:
       jwt.sign(payload, secret, { expiresIn: '1h' })
 
   - id: JWT-004
+    confidence: low
     name: "JWT claims contain sensitive data"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -1929,6 +1951,7 @@ rules:
       # Force password set on first boot instead of shipping a default value
 
   - id: AUTH-RATELIMIT-001
+    confidence: low
     name: "Authentication endpoint without apparent rate limiting"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -1945,6 +1968,7 @@ rules:
       @app.route("/login", methods=["POST"])
 
   - id: AUTH-PW-001
+    confidence: low
     name: "Weak password policy enforcement"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -1960,6 +1984,7 @@ rules:
       // Min 8 chars, uppercase, lowercase, number, special char
 
   - id: AUTH-SESSION-001
+    confidence: low
     name: "Session ID in URL"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -1975,6 +2000,7 @@ rules:
       // Use cookies with HttpOnly and Secure flags
 
   - id: AUTH-LOGOUT-001
+    confidence: low
     name: "Missing session invalidation on logout"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -1991,6 +2017,7 @@ rules:
       session.destroy()
 
   - id: AUTH-REG-001
+    confidence: low
     name: "Self-registration with weak email validation"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -2007,6 +2034,7 @@ rules:
 
 # HOST HEADER INJECTION
   - id: HOSTHEADER-001
+    confidence: low
     name: "Host header used to build absolute URLs without validation"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -2040,6 +2068,7 @@ rules:
       safe_name = f"{uuid.uuid4()}{ext}"
 
   - id: UPLOAD-GO-001
+    confidence: low
     name: "File upload without validation (Go)"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -2087,6 +2116,7 @@ rules:
       printf("%s", user_supplied_string);
 
   - id: MEMSAFE-C-003
+    confidence: low
     name: "Use of malloc without null check"
     category: "Memory Safety"
     owasp: "A06:2021-Vulnerable and Outdated Components"
@@ -2134,6 +2164,7 @@ rules:
       ptr = NULL;
 
   - id: MEMSAFE-CPP-001
+    confidence: low
     name: "Use of raw pointer with new/delete"
     category: "Memory Safety"
     owasp: "A06:2021-Vulnerable and Outdated Components"
@@ -2149,6 +2180,7 @@ rules:
       std::unique_ptr<MyClass> ptr = std::make_unique<MyClass>();
 
   - id: MEMSAFE-CPP-002
+    confidence: low
     name: "Use of C-style arrays over std::array/vector"
     category: "Memory Safety"
     owasp: "A06:2021-Vulnerable and Outdated Components"
@@ -2163,37 +2195,6 @@ rules:
     fixed_example: |
       std::array<int, 10> arr = {0};
 
-  - id: MEMSAFE-CPP-001
-    name: "Use of raw pointer with new/delete"
-    category: "Memory Safety"
-    owasp: "A06:2021-Vulnerable and Outdated Components"
-    cwe: "CWE-416"
-    severity: MEDIUM
-    languages: [cpp]
-    extensions: [".cpp"]
-    pattern: |-
-      (?i)new\s+[a-zA-Z_]\w*\s*\[?[^\]]*\]?[\s\S]{0,40}?delete\s+
-    scenario: "Raw pointer new/delete (//memory-safety) can cause use-after-free."
-    recommendation: "Use smart pointers (unique_ptr, shared_ptr)."
-    fixed_example: |
-      std::unique_ptr<MyClass> ptr = std::make_unique<MyClass>();
-
-  - id: MEMSAFE-CPP-002
-    name: "Use of C-style arrays over std::array/vector"
-    category: "Memory Safety"
-    owasp: "A06:2021-Vulnerable and Outdated Components"
-    cwe: "CWE-119"
-    severity: LOW
-    languages: [cpp]
-    extensions: [".cpp"]
-    pattern: |-
-      (?i)\b\w+\s+[a-zA-Z_]\w*\[[0-9]+\]\s*
-    scenario: "C-style arrays (//buffer-overflow) are prone to overflow."
-    recommendation: "Use std::array for fixed-size or std::vector for dynamic."
-    fixed_example: |
-      std::array<int, 10> arr = {0};
-
-# GRAPHQL
   - id: GRAPHQL-INTROSPECTION-001
     name: "GraphQL introspection enabled without environment check"
     category: "Security Misconfiguration"
@@ -2210,6 +2211,7 @@ rules:
       introspection: process.env.NODE_ENV !== "production"
 
   - id: GRAPHQL-DEPTHLIMIT-001
+    confidence: low
     name: "GraphQL server without apparent query depth/complexity limiting"
     category: "Denial of Service"
     owasp: "A05:2021-Security Misconfiguration"
@@ -2225,6 +2227,7 @@ rules:
       validationRules: [depthLimit(6)]
 
   - id: GRAPHQL-AUTH-001
+    confidence: low
     name: "GraphQL authentication missing on sensitive queries/mutations"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -2247,6 +2250,7 @@ rules:
 
 # BROKEN ACCESS CONTROL
   - id: ACCESS-001
+    confidence: low
     name: "Missing authentication/authorization check before sensitive action"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -2294,6 +2298,7 @@ rules:
       if form.is_valid(): form.save()
 
   - id: IDOR-001
+    confidence: low
     name: "Potential Insecure Direct Object Reference via ID from request without ownership check"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -2310,6 +2315,7 @@ rules:
       abort(403) unless record.user_id == current_user.id
 
   - id: CSRF-001
+    confidence: low
     name: "State-changing route without apparent CSRF token verification"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -2325,6 +2331,7 @@ rules:
       csrf = CSRFProtect(app)  # Flask-WTF, enabled globally
 
   - id: CSRF-JS-001
+    confidence: low
     name: "State-changing route without CSRF protection (Express)"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -2341,6 +2348,7 @@ rules:
       app.post('/submit', csrfProtection, (req, res) => {})
 
   - id: RBAC-001
+    confidence: low
     name: "Missing role-based access control on admin routes"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -2356,6 +2364,7 @@ rules:
       if (req.user.role !== 'admin') return res.status(403).json({ error: 'Forbidden' });
 
   - id: RBAC-002
+    confidence: low
     name: "Insecure direct object reference in file access"
     category: "Broken Access Control"
     owasp: "A01:2021-Broken Access Control"
@@ -2373,6 +2382,7 @@ rules:
 
 # ADDITIONAL INJECTION RULES
   - id: INJECT-EMAIL-001
+    confidence: low
     name: "Email header injection via user input"
     category: "Injection"
     owasp: "A03:2021-Injection"
@@ -2389,6 +2399,7 @@ rules:
           raise ValueError("Invalid email header")
 
   - id: INJECT-HTTP-001
+    confidence: low
     name: "HTTP Response Splitting via user input"
     category: "Injection"
     owasp: "A03:2021-Injection"
@@ -2405,6 +2416,7 @@ rules:
       return redirect(sanitized_url)
 
   - id: INJECT-TEMPLATE-001
+    confidence: low
     name: "Template Injection via user-controlled template name"
     category: "Injection"
     owasp: "A03:2021-Injection"
@@ -2422,6 +2434,7 @@ rules:
 
 # BUSINESS LOGIC & DESIGN
   - id: LOGIC-RATE-001
+    confidence: low
     name: "Business logic without rate limiting"
     category: "Business Logic"
     owasp: "A01:2021-Broken Access Control"
@@ -2438,6 +2451,7 @@ rules:
       def transfer_funds(): pass
 
   - id: LOGIC-VERIFY-001
+    confidence: low
     name: "Missing verification in multi-step process"
     category: "Business Logic"
     owasp: "A01:2021-Broken Access Control"
@@ -2453,6 +2467,7 @@ rules:
       if not session.get('step_completed'): abort(403)
 
   - id: LOGIC-INVENTORY-001
+    confidence: low
     name: "Race condition in inventory management"
     category: "Business Logic"
     owasp: "A01:2021-Broken Access Control"
@@ -2469,6 +2484,7 @@ rules:
 
 # ADDITIONAL CWE COVERAGE
   - id: CWE-INFO-001
+    confidence: low
     name: "Information disclosure via stack trace in error pages"
     category: "Information Disclosure"
     owasp: "A05:2021-Security Misconfiguration"
@@ -2485,6 +2501,7 @@ rules:
           return render_template('500.html'), 500
 
   - id: CWE-INFO-002
+    confidence: low
     name: "Server version banner exposed"
     category: "Information Disclosure"
     owasp: "A05:2021-Security Misconfiguration"
@@ -2517,6 +2534,7 @@ rules:
       # Nginx: autoindex off;
 
   - id: CWE-730-001
+    confidence: low
     name: "Missing security headers"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -2534,6 +2552,7 @@ rules:
       response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
 
   - id: CWE-732-001
+    confidence: low
     name: "Insecure file permissions"
     category: "Security Misconfiguration"
     owasp: "A05:2021-Security Misconfiguration"
@@ -2549,6 +2568,7 @@ rules:
       os.chmod('sensitive_file', 0o644)
 
   - id: CWE-255-001
+    confidence: low
     name: "Credentials in comments or documentation"
     category: "Cryptographic Failures"
     owasp: "A02:2021-Cryptographic Failures"
@@ -2564,6 +2584,7 @@ rules:
       // Use environment variable: password = os.environ.get('PASSWORD')
 
   - id: CWE-940-001
+    confidence: low
     name: "User enumeration via login response"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -2579,6 +2600,7 @@ rules:
       return {"error": "Invalid credentials"}
 
   - id: CWE-799-001
+    confidence: low
     name: "No logout function or session termination"
     category: "Identification and Authentication Failures"
     owasp: "A07:2021-Identification and Authentication Failures"
@@ -2594,3 +2616,16 @@ rules:
       def logout():
           session.clear()
           return redirect('/login')
+
+  - id: SECRET-004
+    name: "Hardcoded password literal"
+    category: "Cryptographic Failures"
+    owasp: "A07:2021-Identification and Authentication Failures"
+    cwe: "CWE-798"
+    severity: HIGH
+    extensions: [".py", ".js", ".ts", ".jsx", ".tsx", ".java", ".go", ".rb", ".cs", ".php"]
+    pattern: '(?i)\b\w*(password|passwd|pwd)\s*(=|:=|:)\s*["''](?=[^"''\s]*\d)(?=[^"''\s]*[A-Za-z])[^"''\s]{8,}["'']'
+    scenario: "Anyone with read access to the source or its history obtains the password."
+    recommendation: "Load it from an environment variable or secret manager, then rotate it."
+    fixed_example: |
+      password = os.environ["DB_PASSWORD"]

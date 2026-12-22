@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "virlysentry"
-version = "1.0.0"
+version = "1.1.0"
 description = "VirlySentry - Static Source Code Security Scanner (OWASP Top 10, CVE-pattern, Dead Code Analysis)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -24,4 +24,4 @@ virlysentry = "virlysentry.cli:main"
 include = ["virlysentry*"]
 
 [tool.setuptools.package-data]
-virlysentry = ["config/*.yaml"]
+virlysentry = ["config/*.yaml", "gosentry/*.go", "gosentry/go.mod"]
