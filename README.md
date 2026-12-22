@@ -83,12 +83,17 @@ os.system(cmd)  # virlysentry:ignore
 ```
 virlysentry/
 ├── virlysentry/
+│   ├── analyzers/
+│   │   ├── python_ast.py      # Python AST + taint tracking
+│   │   └── go_bridge.py       # Builds and runs the Go analyzer
+│   ├── gosentry/              # Go AST + taint analyzer (written in Go)
 │   ├── cli.py                 # Command-line interface (scan / rules / init)
 │   ├── config/
 │   │   ├── default_rules.yaml # Built-in OWASP Top 10 / CVE-pattern rule database
 │   │   └── loader.py          # YAML config loader + schema validation
 │   ├── core/
-│   │   ├── engine.py          # Regex-based rule matching engine
+│   │   ├── engine.py          # Combines AST analyzers and regex rules
+│   │   ├── lexer.py           # Locates comments and strings
 │   │   ├── file_walker.py     # Filesystem traversal with excludes/size limits
 │   │   ├── models.py          # Finding / ScanResult data models
 │   │   └── scanner.py         # Orchestrates walking + engine + dead code
@@ -102,7 +107,6 @@ virlysentry/
 │       └── logger.py
 ├── tests/
 │   └── test_scanner.py
-├── .github/workflows/virlysentry.yml   # Example CI/CD gate
 ├── pyproject.toml
 ├── requirements.txt
 └── LICENSE
@@ -149,11 +153,10 @@ Pass a custom file with `--config path.yaml` to append/override rules, or
 | Vulnerable/Outdated Components       | A06           | VULN-DEP-001                           |
 | Dead Code (unused functions/classes) | Code Quality  | N/A (AST-based, not a YAML rule)       |
 
-## Akurasi & Analyzer Go (v1.1.0)
+## Accuracy & Go Analyzer (v1.1.0)
 
-- `.go` dan `.py` dianalisis dengan AST + taint tracking. Untuk `.go` butuh Go >= 1.21 di PATH (atau set `VIRLYSENTRY_GO_BIN`); tanpa itu scanner memakai regex dan memberi peringatan.
-- Bahasa lain memakai regex yang mengabaikan komentar dan string.
-- Default `--min-confidence MEDIUM`. Pakai `--min-confidence LOW` untuk melihat rule heuristik (lebih banyak false positive).
-- Keterbatasan: taint tracking hanya di dalam satu fungsi; hasil fungsi buatan sendiri dianggap aman; validasi manual (allow-list dengan `if`) tidak dikenali. Masih mungkin ada false positive maupun celah yang terlewat.
-- Test: `python -m unittest discover -s tests` dan `cd virlysentry/gosentry && go test ./...`
-
+- `.go` and `.py` files are analyzed using AST and taint tracking. `.go` analysis requires Go >= 1.21 on your PATH (or set `VIRLYSENTRY_GO_BIN`); without it, the scanner falls back to regex and shows a warning.
+- Other languages use regex rules that ignore comments and ordinary strings (certain rules intentionally search there).
+- The default is `--min-confidence MEDIUM`. Use `--min-confidence LOW` to also see heuristic rules (more false positives).
+- Limitations: taint tracking works only within a single function; results of your own helper functions are assumed safe; manual validation (an allow-list with `if`) is not recognized. False positives and missed vulnerabilities are still possible.
+- Tests: `python -m unittest discover -s tests` and `cd virlysentry/gosentry && go test ./...`
