@@ -4,7 +4,7 @@ from typing import List, Optional
 from virlysentry.config.loader import RuleDatabase
 from virlysentry.core.engine import RuleEngine
 from virlysentry.core.file_walker import walk_source_files
-from virlysentry.core.models import ScanResult, Severity
+from virlysentry.core.models import Confidence, ScanResult, Severity
 from virlysentry.rules.dead_code import analyze_python_dead_code
 
 
@@ -20,6 +20,7 @@ class Scanner:
         include_globs: Optional[List[str]] = None,
         exclude_globs: Optional[List[str]] = None,
         min_severity: Optional[Severity] = None,
+        min_confidence: Confidence = Confidence.MEDIUM,
     ) -> ScanResult:
         start = time.perf_counter()
         result = ScanResult()
@@ -29,8 +30,14 @@ class Scanner:
         for file_path in walk_source_files(target_path, self._rule_db.settings, include_globs, exclude_globs):
             scanned_files.append(file_path)
             result.files_scanned += 1
-            findings = self._engine.scan_file(file_path)
-            result.findings.extend(f for f in findings if f.severity >= threshold)
+
+        for finding in self._engine.scan(scanned_files):
+            if finding.severity < threshold:
+                continue
+            if self._engine.meets(finding, min_confidence):
+                result.findings.append(finding)
+            else:
+                result.hidden_low_confidence += 1
 
         if self._detect_dead_code:
             result.dead_code = analyze_python_dead_code(scanned_files)

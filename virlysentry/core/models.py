@@ -18,6 +18,12 @@ class Severity(IntEnum):
         return self.name
 
 
+class Confidence(IntEnum):
+    LOW = 0
+    MEDIUM = 1
+    HIGH = 2
+
+
 @dataclass
 class Finding:
     rule_id: str
@@ -78,6 +84,7 @@ class ScanResult:
     dead_code: List[DeadCodeFinding] = field(default_factory=list)
     files_scanned: int = 0
     files_skipped: int = 0
+    hidden_low_confidence: int = 0
     duration_seconds: float = 0.0
 
     def severity_counts(self) -> dict:
@@ -96,6 +103,7 @@ class ScanResult:
             "summary": {
                 "files_scanned": self.files_scanned,
                 "files_skipped": self.files_skipped,
+                "hidden_low_confidence": self.hidden_low_confidence,
                 "duration_seconds": round(self.duration_seconds, 3),
                 "total_findings": len(self.findings),
                 "severity_counts": self.severity_counts(),

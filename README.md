@@ -149,5 +149,11 @@ Pass a custom file with `--config path.yaml` to append/override rules, or
 | Vulnerable/Outdated Components       | A06           | VULN-DEP-001                           |
 | Dead Code (unused functions/classes) | Code Quality  | N/A (AST-based, not a YAML rule)       |
 
+## Akurasi & Analyzer Go (v1.1.0)
 
+- `.go` dan `.py` dianalisis dengan AST + taint tracking. Untuk `.go` butuh Go >= 1.21 di PATH (atau set `VIRLYSENTRY_GO_BIN`); tanpa itu scanner memakai regex dan memberi peringatan.
+- Bahasa lain memakai regex yang mengabaikan komentar dan string.
+- Default `--min-confidence MEDIUM`. Pakai `--min-confidence LOW` untuk melihat rule heuristik (lebih banyak false positive).
+- Keterbatasan: taint tracking hanya di dalam satu fungsi; hasil fungsi buatan sendiri dianggap aman; validasi manual (allow-list dengan `if`) tidak dikenali. Masih mungkin ada false positive maupun celah yang terlewat.
+- Test: `python -m unittest discover -s tests` dan `cd virlysentry/gosentry && go test ./...`
 

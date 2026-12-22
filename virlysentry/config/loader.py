@@ -33,6 +33,7 @@ class Rule:
     cwe: Optional[str] = None
     owasp: Optional[str] = None
     enabled: bool = True
+    confidence: str = "medium"
 
 
 @dataclass
@@ -58,7 +59,11 @@ def _parse_rule(raw: dict) -> Rule:
     missing = [f for f in REQUIRED_RULE_FIELDS if f not in raw]
     if missing:
         raise ConfigError(f"Rule '{raw.get('id', '?')}' is missing required fields: {missing}")
+    confidence = str(raw.get("confidence", "medium")).lower()
+    if confidence not in ("low", "medium", "high"):
+        raise ConfigError(f"Rule '{raw['id']}' has invalid confidence: {confidence}")
     return Rule(
+        confidence=confidence,
         id=raw["id"],
         name=raw["name"],
         category=raw["category"],

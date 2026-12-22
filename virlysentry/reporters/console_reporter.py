@@ -29,7 +29,7 @@ def render_console_report(result: ScanResult, target: str) -> str:
     else:
         for f in result.findings:
             header = f"[{f.rule_id}] {f.title}"
-            lines.append(_sev(header, f.severity) + f"  ({_sev(f.severity.label(), f.severity)})")
+            lines.append(_sev(header, f.severity) + f"  ({_sev(f.severity.label(), f.severity)}, confidence: {f.confidence})")
             lines.append(f"  File     : {f.file_path}:{f.line_number}:{f.column}")
             if f.owasp:
                 lines.append(f"  OWASP    : {f.owasp}" + (f"  |  {f.cwe}" if f.cwe else ""))

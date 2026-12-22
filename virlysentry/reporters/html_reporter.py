@@ -1,8 +1,9 @@
-from jinja2 import Template
+from jinja2 import Environment
 
 from virlysentry.core.models import ScanResult
 
-_TEMPLATE = Template("""
+# autoescape: code snippets come from the scanned (untrusted) project
+_TEMPLATE = Environment(autoescape=True).from_string("""
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,6 +49,7 @@ _TEMPLATE = Template("""
     <h3><span class="badge {{ f.severity.label() }}">{{ f.severity.label() }}</span>&nbsp; [{{ f.rule_id }}] {{ f.title }}</h3>
     <div class="field"><span class="label">Location:</span> {{ f.file_path }}:{{ f.line_number }}:{{ f.column }}</div>
     {% if f.owasp %}<div class="field"><span class="label">OWASP:</span> {{ f.owasp }} {% if f.cwe %}| {{ f.cwe }}{% endif %}</div>{% endif %}
+    <div class="field"><span class="label">Confidence:</span> {{ f.confidence }}</div>
     <div class="field"><span class="label">Vulnerable code:</span></div>
     <pre>{{ f.code_snippet }}</pre>
     <div class="field"><span class="label">Scenario:</span> {{ f.scenario }}</div>
