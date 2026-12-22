@@ -18,6 +18,10 @@ For every finding, VirlySentry reports:
 - **Fixed code example** - a safe replacement snippet
 - **OWASP / CWE mapping**
 
+<img width="1917" height="876" alt="Screenshot 2026-12-22 184901" src="https://github.com/user-attachments/assets/6a46dde3-f078-44cd-b93c-6b713d1e9a7d" />
+<img width="1917" height="882" alt="Screenshot 2026-12-22 184548" src="https://github.com/user-attachments/assets/10ef2bf1-8246-4d0b-8d26-783af2d70226" />
+
+
 ## Installation
 
 ```bash
