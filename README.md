@@ -28,6 +28,13 @@ cd VirlySentry_SourceCodeScanner
 pip install -r requirements.txt
 pip install .
 virlysentry
+
+if "virlysentry doesn't work":
+
+echo "alias virlysentry='python3 $(pwd)/virlysentry/cli.py'" >> ~/.bashrc
+source ~/.bashrc
+
+if you using bash.
 ```
 
 This installs the `virlysentry` command globally (via the `console_scripts`
