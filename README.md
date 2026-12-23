@@ -30,13 +30,11 @@ pip install .
 virlysentry
 
 ```
-if "virlysentry doesn't work":
+**if "virlysentry doesn't work":**
 
 ```echo "alias virlysentry='python3 $(pwd)/virlysentry/cli.py'" >> ~/.bashrc
 source ~/.bashrc
 ```
-
-if you using bash.
 
 This installs the `virlysentry` command globally (via the `console_scripts`
 entry point defined in `pyproject.toml`).
