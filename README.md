@@ -32,7 +32,8 @@ virlysentry
 ```
 **if "virlysentry doesn't work":**
 
-```echo "alias virlysentry='python3 $(pwd)/virlysentry/cli.py'" >> ~/.bashrc
+```
+echo "alias virlysentry='python3 $(pwd)/virlysentry/cli.py'" >> ~/.bashrc
 source ~/.bashrc
 ```
 
